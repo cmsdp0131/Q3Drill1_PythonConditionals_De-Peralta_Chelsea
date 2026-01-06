@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Average Finder</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: #fff0f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    background: #ffffff;
+    padding: 35px;
+    width: 350px;
+    border-radius: 25px;
+    box-shadow: 0 20px 35px rgba(244, 163, 190, 0.35);
+  }
+
+  h1 {
+    text-align: center;
+    color: #c0547d;
+    margin-bottom: 25px;
+    font-size: 22px;
+  }
+
+  label {
+    color: #c0547d;
+    font-size: 14px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 14px;
+    margin: 8px 0 15px;
+    border-radius: 15px;
+    border: 1.5px solid #f4a3be;
+    background: #fff7fb;
+    outline: none;
+  }
+
+  input:focus {
+    background: #ffffff;
+    border-color: #d36c9f;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f4a3be, #fbc2d9);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+  }
+
+  .result {
+    background: #fff5fa;
+    padding: 15px;
+    border-radius: 18px;
+    border: 1.5px dashed #f4a3be;
+    font-size: 14px;
+    display: none;
+  }
+
+  .result p {
+    margin: 6px 0;
+    color: #555;
+  }
+
+  .pass {
+    color: #4caf50;
+    font-weight: 600;
+  }
+
+  .fail {
+    color: #e57373;
+    font-weight: 600;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🎀 Simple Average Finder 🎀</h1>
+
+  <label>Score 1</label>
+  <input type="number" id="score1" placeholder="Enter score">
+
+  <label>Score 2</label>
+  <input type="number" id="score2" placeholder="Enter score">
+
+  <button onclick="computeAverage()">Compute</button>
+
+  <div class="result" id="resultBox">
+    <p id="averageText"></p>
+    <p id="statusText"></p>
+  </div>
+</div>
+
+<script>
+function computeAverage() {
+  const s1 = Number(document.getElementById("score1").value);
+  const s2 = Number(document.getElementById("score2").value);
+
+  if (!s1 || !s2) return;
+
+  const avg = ((s1 + s2) / 2).toFixed(1);
+  const passed = avg >= 75;
+
+  document.getElementById("averageText").innerHTML =
+    `Average: <b>${avg}</b>`;
+
+  document.getElementById("statusText").innerHTML =
+    `Passed? <span class="${passed ? "pass" : "fail"}">
+      ${passed ? "Yes 💗" : "No 🥺"}
+    </span>`;
+
+  document.getElementById("resultBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>
